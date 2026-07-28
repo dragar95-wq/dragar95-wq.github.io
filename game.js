@@ -68,9 +68,9 @@
   }
 
   function draw() {
-    context.fillStyle = '#07100d';
+    context.fillStyle = '#D8F3FF';
     context.fillRect(0, 0, canvas.width, canvas.height);
-    context.strokeStyle = 'rgba(141, 255, 106, .07)';
+    context.strokeStyle = 'rgba(11, 108, 156, .14)';
     context.lineWidth = 1;
     for (let i = 1; i < SIZE; i += 1) {
       const point = i * board.cell;
@@ -80,7 +80,7 @@
     context.fillStyle = '#ffdf6a';
     context.fillRect(food.x * board.cell + 3, food.y * board.cell + 3, board.cell - 6, board.cell - 6);
     snake.forEach((part, index) => {
-      context.fillStyle = index === 0 ? '#e8f5ec' : '#8dff6a';
+      context.fillStyle = index === 0 ? '#6B3F2A' : '#C9A27E';
       context.fillRect(part.x * board.cell + 2, part.y * board.cell + 2, board.cell - 4, board.cell - 4);
     });
   }
