@@ -29,7 +29,10 @@
   let gameOver = false;
   let soundEnabled = true;
   let audioContext = null;
+  let musicTimer = null;
+  let musicStep = 0;
   let touchStart = null;
+  const retroMelody = [659, 0, 784, 0, 988, 784, 659, 523, 587, 0, 698, 0, 880, 698, 587, 494];
 
   const getHighScore = () => Number.parseInt(localStorage.getItem(HIGH_SCORE_KEY) || '0', 10);
   const setStatus = (message) => { statusElement.textContent = message; };
@@ -48,6 +51,7 @@
     gameOver = false;
     clearInterval(timer);
     timer = null;
+    stopMusic();
     food = createFood();
     updateScore();
     draw();
@@ -117,6 +121,7 @@
     timer = setInterval(tick, BASE_INTERVAL / speed);
     setStatus('진행 중 · 벽에 닿으면 게임 오버');
     pauseButton.textContent = '일시정지';
+    startMusic();
     beep(440, .06);
   }
 
@@ -125,6 +130,7 @@
     paused = !paused;
     setStatus(paused ? '일시정지 중' : '진행 중 · 벽에 닿으면 게임 오버');
     pauseButton.textContent = paused ? '계속하기' : '일시정지';
+    if (paused) stopMusic(); else startMusic();
   }
 
   function finishGame() {
@@ -132,22 +138,50 @@
     gameOver = true;
     clearInterval(timer);
     timer = null;
+    stopMusic();
     setStatus(`게임 오버 · ${score}점 · 재시작할 수 있습니다.`);
     beep(180, .2);
   }
 
-  function beep(frequency, duration) {
-    if (!soundEnabled) return;
+  function ensureAudio() {
+    audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+    if (audioContext.state === 'suspended') audioContext.resume();
+    return audioContext;
+  }
+
+  function playTone(frequency, duration, volume = .025) {
+    if (!soundEnabled || !frequency) return;
     try {
-      audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+      const audio = ensureAudio();
       const oscillator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
+      const gain = audio.createGain();
+      oscillator.type = 'square';
       oscillator.frequency.value = frequency;
-      gain.gain.setValueAtTime(.04, audioContext.currentTime);
-      gain.gain.exponentialRampToValueAtTime(.001, audioContext.currentTime + duration);
-      oscillator.connect(gain); gain.connect(audioContext.destination);
-      oscillator.start(); oscillator.stop(audioContext.currentTime + duration);
+      gain.gain.setValueAtTime(volume, audio.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.001, audio.currentTime + duration);
+      oscillator.connect(gain); gain.connect(audio.destination);
+      oscillator.start(); oscillator.stop(audio.currentTime + duration);
     } catch { /* Audio is optional when browser policy blocks it. */ }
+  }
+
+  function beep(frequency, duration) { playTone(frequency, duration, .04); }
+
+  function playMusicStep() {
+    playTone(retroMelody[musicStep % retroMelody.length], .12, .018);
+    musicStep += 1;
+  }
+
+  function startMusic() {
+    if (!soundEnabled) return;
+    stopMusic();
+    musicStep = 0;
+    playMusicStep();
+    musicTimer = setInterval(playMusicStep, 150);
+  }
+
+  function stopMusic() {
+    clearInterval(musicTimer);
+    musicTimer = null;
   }
 
   document.addEventListener('keydown', (event) => {
@@ -172,7 +206,12 @@
   startButton.addEventListener('click', startGame);
   pauseButton.addEventListener('click', togglePause);
   restartButton.addEventListener('click', resetGame);
-  soundButton.addEventListener('click', () => { soundEnabled = !soundEnabled; soundButton.textContent = soundEnabled ? '사운드 ON' : '사운드 OFF'; soundButton.setAttribute('aria-pressed', String(soundEnabled)); });
+  soundButton.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    soundButton.textContent = soundEnabled ? '사운드 ON' : '사운드 OFF';
+    soundButton.setAttribute('aria-pressed', String(soundEnabled));
+    if (soundEnabled && running && !paused) startMusic(); else if (!soundEnabled) stopMusic();
+  });
   difficultyElement.addEventListener('change', () => { if (running) startGame(); });
   resetGame();
 })();
