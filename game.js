@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const SIZE = 30;
+  const SIZE = 20;
   const BASE_INTERVAL = 180;
   const SPEEDS = { easy: 0.5, normal: 1, hard: 1.5 };
   const HIGH_SCORE_KEY = 'igdev-snake-high-score';
@@ -39,7 +39,7 @@
   };
 
   function resetGame() {
-    snake = [{ x: 15, y: 15 }, { x: 14, y: 15 }, { x: 13, y: 15 }];
+    snake = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
     direction = { x: 1, y: 0 };
     nextDirection = { ...direction };
     score = 0;
