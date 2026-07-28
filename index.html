@@ -7,13 +7,15 @@
     <title>이기호 | Android Developer</title>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
+    <script src="game.js" defer></script>
   </head>
   <body>
     <header class="site-header">
       <a class="brand" href="#top" aria-label="홈으로 이동">IG<span>/</span>DEV</a>
       <nav aria-label="주요 메뉴">
         <a href="#about">About</a>
-        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#games">Games</a>
         <a href="#contact">Contact</a>
@@ -33,26 +35,58 @@
         <div><p>안드로이드 개발자로 여러 안드로이드 단말을 위한 앱을 개발하고 있습니다.</p><p class="muted">석사 · Android Developer</p></div>
       </section>
 
-      <section id="work" class="section" aria-labelledby="work-title">
-        <p class="section-label">02 / WORK</p>
-        <h2 id="work-title">주요 프로젝트</h2>
+      <section id="projects" class="section" aria-labelledby="projects-title">
+        <p class="section-label">02 / PROJECTS</p>
+        <h2 id="projects-title">주요 프로젝트</h2>
         <article class="placeholder-card"><span>PROJECT 01</span><h3>여러 안드로이드 단말</h3><p>다양한 단말 환경을 고려한 안드로이드 앱 개발 프로젝트입니다.</p></article>
       </section>
 
+      <section id="experience" class="section split-section" aria-labelledby="experience-title">
+        <div><p class="section-label">03 / EXPERIENCE</p><h2 id="experience-title">배움과 경험</h2></div>
+        <div><p>석사 과정을 바탕으로 안드로이드 앱 개발과 다양한 단말 환경을 탐구하고 있습니다.</p><p class="muted">추가 경력 정보는 [사람 확인 필요]</p></div>
+      </section>
+
       <section id="skills" class="section" aria-labelledby="skills-title">
-        <p class="section-label">03 / STACK</p>
+        <p class="section-label">04 / STACK</p>
         <h2 id="skills-title">사용 기술</h2>
         <ul class="skill-list"><li>Java</li><li>Kotlin</li><li>C</li><li>C++</li></ul>
       </section>
 
       <section id="games" class="section game-preview" aria-labelledby="games-title">
-        <p class="section-label">04 / GAMES</p>
+        <p class="section-label">05 / GAMES</p>
         <h2 id="games-title">잠시 쉬어가기</h2>
-        <div class="game-placeholder"><p>지렁이 게임이 곧 이곳에 들어옵니다.</p><span>GAME MODULE / INITIALIZING</span></div>
+        <div class="game-shell">
+          <div class="game-toolbar">
+            <div><span class="game-stat-label">SCORE</span><strong id="score">0</strong></div>
+            <div><span class="game-stat-label">HIGH SCORE</span><strong id="high-score">0</strong></div>
+            <label class="difficulty-control" for="difficulty">난이도
+              <select id="difficulty">
+                <option value="easy">쉬움</option>
+                <option value="normal" selected>보통</option>
+                <option value="hard">어려움</option>
+              </select>
+            </label>
+          </div>
+          <p id="game-status" class="game-status" aria-live="polite">시작 버튼을 눌러 게임을 시작하세요.</p>
+          <div class="game-board-wrap">
+            <canvas id="game-board" width="600" height="600" aria-label="지렁이 게임 보드"></canvas>
+          </div>
+          <div class="game-controls" aria-label="게임 컨트롤">
+            <button id="start-game" class="game-button" type="button">시작</button>
+            <button id="pause-game" class="game-button" type="button">일시정지</button>
+            <button id="restart-game" class="game-button" type="button">재시작</button>
+            <button id="sound-game" class="game-button" type="button" aria-pressed="true">사운드 ON</button>
+          </div>
+          <div class="direction-pad" aria-label="터치 방향 버튼">
+            <button type="button" data-direction="up" aria-label="위로 이동">▲</button>
+            <div><button type="button" data-direction="left" aria-label="왼쪽으로 이동">◀</button><button type="button" data-direction="down" aria-label="아래로 이동">▼</button><button type="button" data-direction="right" aria-label="오른쪽으로 이동">▶</button></div>
+          </div>
+          <p class="game-help">방향키 또는 WASD · 화면 스와이프 · 방향 버튼</p>
+        </div>
       </section>
 
       <section id="contact" class="section contact-section" aria-labelledby="contact-title">
-        <p class="section-label">05 / CONTACT</p>
+        <p class="section-label">06 / CONTACT</p>
         <h2 id="contact-title">함께 만들어 보세요.</h2>
         <a class="contact-link" href="mailto:dragar95@gmail.com">dragar95@gmail.com</a>
       </section>
